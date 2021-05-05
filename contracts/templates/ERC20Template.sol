@@ -73,31 +73,6 @@ contract ERC20Template is ERC20("test", "testSymbol") {
         _;
     }
 
-    /**
-     * @dev constructor
-     *      Called prior contract deployment
-     * @param name refers to a template DataToken name
-     * @param symbol refers to a template DataToken symbol
-     * @param minterAddress refers to an address that has minter role
-     * @param cap the total ERC20 cap
-     * @param feeCollector it is the community fee collector address
-     */
-    constructor(
-        string memory name,
-        string memory symbol,
-        address minterAddress,
-        uint256 cap,
-        address feeCollector
-    ) public {
-        // _initialize(
-        //     name,
-        //     symbol,
-        //     minterAddress,
-        //     cap,
-        //     blob,
-        //     feeCollector
-        // );
-    }
 
     /**
      * @dev initialize

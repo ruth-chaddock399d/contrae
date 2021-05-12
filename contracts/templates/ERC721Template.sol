@@ -1,7 +1,8 @@
 pragma solidity >=0.6.0;
 
-//import "@openzeppelin/contracts/token/ERC721/ERC721.sol";
-import "../FlattenERC721.sol";
+import "@openzeppelin/contracts/token/ERC721/ERC721.sol";
+
+//import "../FlattenERC721.sol";
 //import "@openzeppelin/contracts/access/AccessControl.sol";
 import "../interfaces/IMetadata.sol";
 import "../interfaces/IERC20Factory.sol";

@@ -2,13 +2,13 @@ pragma solidity >=0.6.0;
 import "../utils/ERC725/ERC725Account.sol";
 import "../utils/ERC721/ERC721.sol";
 //import "@openzeppelin/contracts/token/ERC721/ERC721.sol";
-import "../utils/ERC721Roles.sol";
+
 //import "@openzeppelin/contracts/access/AccessControl.sol";
 import "../interfaces/IMetadata.sol";
 import "../interfaces/IERC20Factory.sol";
 import "hardhat/console.sol";
 
-contract ERC725Template is ERC721('Template','TemplateSymbol') , ERC725Account(address(0)), ERC721Roles {
+contract ERC725Template is ERC721('Template','TemplateSymbol') , ERC725Account {
 
 
     string private _name;
@@ -81,7 +81,8 @@ contract ERC725Template is ERC721('Template','TemplateSymbol') , ERC725Account(a
         initialized = true;
         _createMetadata(_flags, _data);
         _safeMint(owner, 1);
-        ERC725(owner);
+        // Decouple Ownable.sol to work as ownerOf(1) instead of owner()
+        transferOwnership(owner);
 
         return initialized;
     }
@@ -99,10 +100,10 @@ contract ERC725Template is ERC721('Template','TemplateSymbol') , ERC725Account(a
     function updateMetadata(bytes calldata flags, bytes calldata data)
         external
     {
-        require(
-            isAllowedToUpdateMetadata[msg.sender] == true,
-            "ERC721Template: NOT METADATA_ROLE"
-        );
+        // require(
+        //     isAllowedToUpdateMetadata[msg.sender] == true,
+        //     "ERC721Template: NOT METADATA_ROLE"
+        // );
         IMetadata(_metadata).update(address(this), flags, data);
     }
 
@@ -112,10 +113,10 @@ contract ERC725Template is ERC721('Template','TemplateSymbol') , ERC725Account(a
         uint256 cap,
         uint256 templateIndex
     ) external returns (address) {
-        require(
-            isAllowedToCreateERC20[msg.sender] == true,
-            "ERC721Template: NOT MINTER_ROLE"
-        );
+        // require(
+        //     isAllowedToCreateERC20[msg.sender] == true,
+        //     "ERC721Template: NOT MINTER_ROLE"
+        // );
 
         address token =
             IERC20Factory(_erc20Factory).createToken(
@@ -153,22 +154,7 @@ contract ERC725Template is ERC721('Template','TemplateSymbol') , ERC725Account(a
         return initialized;
     }
 
-    function addManager( address _managerAddress) external onlyNFTOwner {
-       require(isManager[_managerAddress] == false, 'ERC721Template: ALREADY MANAGER');
-        _addManager(_managerAddress);
-    }
-
-    function removeManager(address _managerAddress) external onlyNFTOwner {
-        require(isManager[_managerAddress] == true, 'ERC721Template: MANAGER DOES NOT EXIST');
-        _removeManager(_managerAddress);
-    }
-
-
-    // Useful when trasferring the NFT, we can remove it if not required.
-
-     function cleanLists() external onlyNFTOwner {
-        _cleanLists();
-    }
+  
 
 
     // FOR TEST PURPOSE TOGETHER WITH FlattenERC721.sol, both will be removed

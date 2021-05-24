@@ -249,8 +249,6 @@ describe("ERC725Template", () => {
 
     await erc20Token.connect(user2).cleanPermissions();
 
-    // THIS ONE GOES FINE BECAUSE PERMISSIONS HAS NOT BEEN WIPED OUT
-
     await expectRevert(
       erc20Token.mint(user2.address, web3.utils.toWei("1")),
       "ERC20Template: NOT MINTER"

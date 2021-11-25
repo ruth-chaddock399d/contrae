@@ -1,13 +1,13 @@
 {
-  "id": "c38614bab1a12f6027ef39147e65642b",
+  "id": "3397ea53218ee3774119908cb5b0dc4b",
   "_format": "hh-sol-build-info-1",
-  "solcVersion": "0.8.7",
-  "solcLongVersion": "0.8.7+commit.e28d00a7",
+  "solcVersion": "0.8.10",
+  "solcLongVersion": "0.8.10+commit.fc410830",
   "input": {
     "language": "Solidity",
     "sources": {
       "contracts/interfaces/IERC1271.sol": {
-        "content": "// SPDX-License-Identifier: CC0-1.0\npragma solidity >=0.5.0 <0.79.0;\n\n/**\n * @notice ERC-1271: Standard Signature Validation Method for Contracts\n */\ninterface IERC1271 {\n\n//    bytes4 internal constant _ERC1271MAGICVALUE = 0x1626ba7e;\n//    bytes4 internal constant _ERC1271FAILVALUE = 0xffffffff;\n\n    /**\n     * @dev Should return whether the signature provided is valid for the provided data\n     * @param _hash hash of the data signed//Arbitrary length data signed on the behalf of address(this)\n     * @param _signature Signature byte array associated with _data\n     *\n     * @return magicValue either 0x1626ba7e on success or 0xffffffff failure\n     */\n    function isValidSignature(\n        bytes32 _hash, //bytes memory _data,\n        bytes calldata _signature\n    )\n    external\n    view\n    returns (bytes4 magicValue);\n}"
+        "content": "// SPDX-License-Identifier: CC0-1.0\npragma solidity 0.8.10;\n\n/**\n * @notice ERC-1271: Standard Signature Validation Method for Contracts\n */\ninterface IERC1271 {\n\n//    bytes4 internal constant _ERC1271MAGICVALUE = 0x1626ba7e;\n//    bytes4 internal constant _ERC1271FAILVALUE = 0xffffffff;\n\n    /**\n     * @dev Should return whether the signature provided is valid for the provided data\n     * @param _hash hash of the data signed//Arbitrary length data signed on the behalf of address(this)\n     * @param _signature Signature byte array associated with _data\n     *\n     * @return magicValue either 0x1626ba7e on success or 0xffffffff failure\n     */\n    function isValidSignature(\n        bytes32 _hash, //bytes memory _data,\n        bytes calldata _signature\n    )\n    external\n    view\n    returns (bytes4 magicValue);\n}"
       }
     },
     "settings": {
@@ -102,25 +102,22 @@
               "id": 1,
               "literals": [
                 "solidity",
-                ">=",
-                "0.5",
-                ".0",
-                "<",
-                "0.79",
-                ".0"
+                "0.8",
+                ".10"
               ],
               "nodeType": "PragmaDirective",
-              "src": "36:32:0"
+              "src": "36:23:0"
             },
             {
               "abstract": false,
               "baseContracts": [],
+              "canonicalName": "IERC1271",
               "contractDependencies": [],
               "contractKind": "interface",
               "documentation": {
                 "id": 2,
                 "nodeType": "StructuredDocumentation",
-                "src": "70:79:0",
+                "src": "61:79:0",
                 "text": " @notice ERC-1271: Standard Signature Validation Method for Contracts"
               },
               "fullyImplemented": false,
@@ -129,14 +126,14 @@
                 13
               ],
               "name": "IERC1271",
-              "nameLocation": "160:8:0",
+              "nameLocation": "151:8:0",
               "nodeType": "ContractDefinition",
               "nodes": [
                 {
                   "documentation": {
                     "id": 3,
                     "nodeType": "StructuredDocumentation",
-                    "src": "304:356:0",
+                    "src": "295:356:0",
                     "text": " @dev Should return whether the signature provided is valid for the provided data\n @param _hash hash of the data signed//Arbitrary length data signed on the behalf of address(this)\n @param _signature Signature byte array associated with _data\n @return magicValue either 0x1626ba7e on success or 0xffffffff failure"
                   },
                   "functionSelector": "1626ba7e",
@@ -145,7 +142,7 @@
                   "kind": "function",
                   "modifiers": [],
                   "name": "isValidSignature",
-                  "nameLocation": "674:16:0",
+                  "nameLocation": "665:16:0",
                   "nodeType": "FunctionDefinition",
                   "parameters": {
                     "id": 8,
@@ -156,10 +153,10 @@
                         "id": 5,
                         "mutability": "mutable",
                         "name": "_hash",
-                        "nameLocation": "708:5:0",
+                        "nameLocation": "699:5:0",
                         "nodeType": "VariableDeclaration",
                         "scope": 12,
-                        "src": "700:13:0",
+                        "src": "691:13:0",
                         "stateVariable": false,
                         "storageLocation": "default",
                         "typeDescriptions": {
@@ -170,7 +167,7 @@
                           "id": 4,
                           "name": "bytes32",
                           "nodeType": "ElementaryTypeName",
-                          "src": "700:7:0",
+                          "src": "691:7:0",
                           "typeDescriptions": {
                             "typeIdentifier": "t_bytes32",
                             "typeString": "bytes32"
@@ -183,10 +180,10 @@
                         "id": 7,
                         "mutability": "mutable",
                         "name": "_signature",
-                        "nameLocation": "760:10:0",
+                        "nameLocation": "751:10:0",
                         "nodeType": "VariableDeclaration",
                         "scope": 12,
-                        "src": "745:25:0",
+                        "src": "736:25:0",
                         "stateVariable": false,
                         "storageLocation": "calldata",
                         "typeDescriptions": {
@@ -197,7 +194,7 @@
                           "id": 6,
                           "name": "bytes",
                           "nodeType": "ElementaryTypeName",
-                          "src": "745:5:0",
+                          "src": "736:5:0",
                           "typeDescriptions": {
                             "typeIdentifier": "t_bytes_storage_ptr",
                             "typeString": "bytes"
@@ -206,7 +203,7 @@
                         "visibility": "internal"
                       }
                     ],
-                    "src": "690:86:0"
+                    "src": "681:86:0"
                   },
                   "returnParameters": {
                     "id": 11,
@@ -217,10 +214,10 @@
                         "id": 10,
                         "mutability": "mutable",
                         "name": "magicValue",
-                        "nameLocation": "819:10:0",
+                        "nameLocation": "810:10:0",
                         "nodeType": "VariableDeclaration",
                         "scope": 12,
-                        "src": "812:17:0",
+                        "src": "803:17:0",
                         "stateVariable": false,
                         "storageLocation": "default",
                         "typeDescriptions": {
@@ -231,7 +228,7 @@
                           "id": 9,
                           "name": "bytes4",
                           "nodeType": "ElementaryTypeName",
-                          "src": "812:6:0",
+                          "src": "803:6:0",
                           "typeDescriptions": {
                             "typeIdentifier": "t_bytes4",
                             "typeString": "bytes4"
@@ -240,21 +237,21 @@
                         "visibility": "internal"
                       }
                     ],
-                    "src": "811:19:0"
+                    "src": "802:19:0"
                   },
                   "scope": 13,
-                  "src": "665:166:0",
+                  "src": "656:166:0",
                   "stateMutability": "view",
                   "virtual": false,
                   "visibility": "external"
                 }
               ],
               "scope": 14,
-              "src": "150:683:0",
+              "src": "141:683:0",
               "usedErrors": []
             }
           ],
-          "src": "36:797:0"
+          "src": "36:788:0"
         },
         "id": 0
       }
